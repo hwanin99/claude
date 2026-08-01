@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>문서 이해 자동화 솔루션</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h1>📄 문서 이해 자동화 솔루션</h1>
+    <nav>
+      <a href="/" class="active">업로드 &amp; 결과</a>
+      <a href="/dashboard">처리 현황</a>
+    </nav>
+  </div>
+
+  <main>
+    <div class="card">
+      <div class="dropzone" id="dropzone">
+        <div class="icon">📤</div>
+        <p><strong>클릭하거나 파일을 드래그</strong>하여 문서를 업로드하세요</p>
+        <p class="muted">지원 형식: JPG, PNG, BMP, TIFF, PDF, DOCX, HWPX</p>
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff,.pdf,.docx,.hwpx" />
+      </div>
+    </div>
+
+    <div class="card hidden" id="statusCard">
+      <div class="status-steps">
+        <div class="step" id="step-upload">1. 업로드</div>
+        <div class="step" id="step-ocr">2. OCR 처리중</div>
+        <div class="step" id="step-llm">3. 구조화중</div>
+        <div class="step" id="step-done">4. 완료</div>
+      </div>
+      <p class="muted" id="statusMessage">대기 중...</p>
+    </div>
+
+    <div class="card hidden" id="resultCard">
+      <div class="doc-type" id="docType"></div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%">필드명</th>
+            <th>값</th>
+            <th style="width: 15%">신뢰도</th>
+          </tr>
+        </thead>
+        <tbody id="fieldsBody"></tbody>
+      </table>
+      <div style="margin-top: 16px; display: flex; gap: 8px;">
+        <button id="saveBtn">수정 내용 저장</button>
+        <button class="secondary" id="resetBtn">다시 업로드</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
