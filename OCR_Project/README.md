@@ -143,3 +143,5 @@ curl http://localhost:8000/api/stats
 - **OCR 정확도**: 스캔 품질이 낮거나 손글씨가 섞인 문서에서 인식률 저하 가능
 - **민감정보(PII)**: 금융/보험 문서 특성상 개인정보 포함 가능 — 현재는 로컬 처리로 외부 유출 리스크를 최소화한 프로토타입 단계이며, 프로덕션 전환 시 별도 보안/컴플라이언스 설계 필요
 - 자세한 배경과 의사결정 근거는 [PLAN.md](./PLAN.md) 참고
+---
+<img width="1834" height="951" alt="image" src="https://github.com/user-attachments/assets/4cbb296e-5061-498f-ba25-da44c59e5389" />
